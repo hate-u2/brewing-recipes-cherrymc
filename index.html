@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brewing Recipes · The Brewing Project</title>
+  <meta name="description" content="Every drink you can brew with The Brewing Project plugin, step by step.">
+  <link rel="icon" href="assets/mc/item/brewing_stand.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bubbles" id="bgBubbles" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="cauldron" aria-hidden="true">
+      <div class="fire"></div>
+      <img class="pot" src="assets/mc/item/cauldron.png" alt="" width="16" height="16">
+      <span class="b b1"></span><span class="b b2"></span><span class="b b3"></span>
+    </div>
+    <div class="hero-text">
+      <h1 aria-label="Brewing Recipes"><span class="wave">Brewing Recipes</span></h1>
+      <p>Every drink from <a href="https://modrinth.com/plugin/thebrewingproject" target="_blank" rel="noopener">The Brewing Project</a>, step by step. Pick a category, find a drink, hit <b>Brew it</b>.</p>
+    </div>
+  </header>
+
+  <main>
+    <details class="howto" id="howto">
+      <summary>How do the steps work?</summary>
+      <div class="howto-body">
+        <div><img class="ico" src="assets/mc/item/cauldron.png" alt="" width="16" height="16"><b>Cook</b><p>Put the ingredients in a cauldron and let it cook for the listed minutes.</p></div>
+        <div><img class="ico" src="assets/mc/item/brewing_stand.png" alt="" width="16" height="16"><b>Distill</b><p>Run the brew through the distillery the listed number of times.</p></div>
+        <div><img class="ico" src="assets/mc/item/stick.png" alt="" width="16" height="16"><b>Mix</b><p>Add the ingredients to a cauldron and stir for the listed minutes.</p></div>
+        <div><img class="ico" src="assets/mc/block/barrel_side.png" alt="" width="16" height="16"><b>Age</b><p>Leave it in a barrel for the listed game days (1 game day = 20 real minutes). “Any barrel” means any wood works.</p></div>
+        <div><img class="ico" src="assets/mc/item/experience_bottle.png" alt="" width="16" height="16"><b>Quality</b><p>Cards show three names: ★ ★★ ★★★. Brew well and you get the better one.</p></div>
+      </div>
+    </details>
+
+    <section class="controls" aria-label="Filters">
+      <div class="tabs" id="tabs" role="tablist"><span class="tab-pill" id="tabPill"></span></div>
+      <div class="subs" id="subsWrap"><div class="subs-inner" id="subs"></div></div>
+      <label class="search">
+        <span class="visually-hidden">Search recipes or ingredients</span>
+        <input type="search" id="search" placeholder="Search a drink or ingredient…" autocomplete="off">
+      </label>
+      <p class="count" id="count" aria-live="polite"></p>
+    </section>
+
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <p class="empty" id="empty" hidden>Nothing matches that. Try a different word or clear the filters.</p>
+  </main>
+
+  <footer>
+    <p>Fan-made recipe guide for <a href="https://modrinth.com/plugin/thebrewingproject" target="_blank" rel="noopener">The Brewing Project</a>. Not affiliated with the plugin authors.</p>
+  </footer>
+
+  <script src="recipes.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
