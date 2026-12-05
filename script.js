@@ -113,7 +113,7 @@
     cook:    s => ({ ico: "🍲", t: "Cook",    meta: `${s.time ? plural(s.time, "minute") : "Until done"} in a ${s.cauldron || "water"} cauldron` }),
     mix:     s => ({ ico: "🥄", t: "Mix",     meta: `${s.time ? plural(s.time, "minute") : "A moment"} in a ${s.cauldron || "brew"} cauldron` }),
     distill: s => ({ ico: "⚗️", t: "Distill", meta: `Run it through the distillery ${plural(s.runs || 1, "time")}` }),
-    age:     s => ({ ico: "🛢️", t: "Age",     meta: `${plural(s.years || 1, "year")} in ${s.barrel === "any" ? "any barrel" : "a " + title(s.barrel) + " barrel"}` }),
+    age:     s => ({ ico: "🛢️", t: "Age",     meta: `${plural(s.years || 1, "game day")} (about ${(s.years || 1) * 20} min) in ${s.barrel === "any" ? "any barrel" : "a " + title(s.barrel) + " barrel"}` }),
   };
   const stepHTML = s => {
     const d = (STEP[s.type] || (() => ({ ico: "❔", t: title(s.type), meta: "" })))(s);
